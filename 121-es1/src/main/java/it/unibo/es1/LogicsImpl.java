@@ -1,13 +1,15 @@
 package it.unibo.es1;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Implementation of the Logics interface.
  */
 public class LogicsImpl implements Logics {
-
-    private static final String ERROR_MESSAGE = "Unimplemented method";
+    private final int size;
+    private final List<Integer> buttonValues = new ArrayList<>();
 
     /**
      * Constructor.
@@ -15,7 +17,10 @@ public class LogicsImpl implements Logics {
      * @param size the size of the logics
      */
     public LogicsImpl(final int size) {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        this.size = size;
+        for (int i = 0; i < size; i++) {
+            buttonValues.add(0);
+        }
     }
 
     /**
@@ -23,7 +28,7 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public int size() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        return size;
     }
 
     /**
@@ -31,7 +36,7 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public List<Integer> values() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        return new ArrayList<>(buttonValues);
     }
 
     /**
@@ -39,7 +44,15 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public List<Boolean> enabledStates() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        final List<Boolean> list = new ArrayList<>();
+        buttonValues.forEach(value -> {
+            if (value == size) {
+                list.add(false);
+            } else {
+                list.add(true);
+            }
+        });
+        return list;
     }
 
     /**
@@ -47,7 +60,8 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public int hit(final int elem) {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        buttonValues.set(elem, buttonValues.get(elem) + 1);
+        return buttonValues.get(elem);
     }
 
     /**
@@ -55,7 +69,9 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public String result() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        return buttonValues.stream()
+                .map(String::valueOf)
+                .collect(Collectors.joining("|", "<<", ">>"));
     }
 
     /**
@@ -63,6 +79,7 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public boolean toQuit() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        final int firstVal = buttonValues.getFirst();
+        return buttonValues.stream().allMatch(val -> val == firstVal);
     }
 }
